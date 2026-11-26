@@ -1,0 +1,151 @@
+[
+  {
+    "sku": "CD-SVC-01",
+    "name": "Cavin Freight Lead Command™",
+    "pillar": "Operations Systems",
+    "badge": "Flagship • 14-Day Pilot",
+    "status": "READY",
+    "price": "$3,500 pilot",
+    "recurring": "Optional $750/mo ops care",
+    "scopeDown": "$2,000 Quote Funnel + Attribution Sprint",
+    "summary": "White-label lane & equipment quote funnel, full UTM/GCLID/FBCLID attribution, client-owned PostgreSQL lead bucket, rate-limited /admin Operator CRM, and weighted dispatcher routing.",
+    "bullets": [
+      "Above-the-fold freight lane & equipment quote capture + honeypot spam defense",
+      "Automatic UTM, GCLID, FBCLID, and MSCLKID attribution with GA4/dataLayer hooks",
+      "Rate-limited /admin Operator CRM with hot/stale/due views & weighted routing",
+      "Deployed on client-owned Vercel & PostgreSQL infrastructure in 14 days"
+    ],
+    "ctaHref": "#sandbox",
+    "ctaLabel": "Test Live Freight Sandbox"
+  },
+  {
+    "sku": "CD-SVC-02",
+    "name": "Cavin Agentic Engineering Stack™",
+    "pillar": "Agentic Engineering",
+    "badge": "Engineering Teams • 5–7 Days",
+    "status": "READY",
+    "price": "$2,500–$4,500 sprint",
+    "recurring": "Optional $1,000/mo MCP care",
+    "scopeDown": "$1,500 Branch-Guard & AGENTS.md Audit",
+    "summary": "Standardized multi-machine AI coding governance, Git branch-collision hooks blocking direct main pushes, deterministic SKILL.md eval harnesses, and up to 3 least-privilege MCP bridges.",
+    "bullets": [
+      "Parameterized Git pre-commit & pre-push hooks protecting main and team branches",
+      "Hierarchical AGENTS.md / CLAUDE.md contracts & 5s-capped repo session checks",
+      "Least-privilege MCP security matrix + optional local Ollama offline configuration",
+      "2-hour team onboarding workshop (100% client-owned repos & vendor accounts)"
+    ],
+    "ctaHref": "#agentic-demo",
+    "ctaLabel": "Run Branch-Guard Demo"
+  },
+  {
+    "sku": "CD-PRD-01",
+    "name": "Cavin Brief Studio™",
+    "pillar": "Studio Software",
+    "badge": "Standalone PWA • Guided Pilot",
+    "status": "READY",
+    "price": "$1,500 guided pilot",
+    "recurring": "Or $990/yr ($99/mo) seat",
+    "scopeDown": "$990/yr Direct Single-Broker License",
+    "summary": "Local-first Mac & iPhone PWA workspace for vehicle, yacht, and heavy-equipment sourcing brokers with an enforced DOM allow-list that prevents seller, VIN, and margin leaks.",
+    "bullets": [
+      "Code-enforced allow-list client view (seller/VIN/cost never mounted in client DOM)",
+      "Automatic seller-hosted image URL blocker preventing source circumvention",
+      "Asking, cost-plus & manual margin calculator + market comps + Final QA gate",
+      "Offline-capable Mac & iPhone PWA with .cavin.json, HTML & PDF brief exports"
+    ],
+    "ctaHref": "#brief-preview",
+    "ctaLabel": "Inspect Privacy Boundary"
+  },
+  {
+    "sku": "CD-DEV-01",
+    "name": "Cavin Cinematic Web & MCP Skill Pack™",
+    "pillar": "Agentic Engineering",
+    "badge": "Developer License • 9 Skills",
+    "status": "READY",
+    "price": "$299–$999 license",
+    "recurring": "$999/yr Agency + Updates",
+    "scopeDown": "$299 Solo Design Engineer License",
+    "summary": "Commercial license for 9 trace-evaluated SKILL.md Agent Skills governing Spline 3D, React Three Fiber, GSAP interactivity state machines, Emergent MCP workflows, and performance/a11y release gates.",
+    "bullets": [
+      "9 modular SKILL.md specs backed by RED-GREEN-REFACTOR trace evaluations",
+      "Deterministic manifest & skill-tree validator + safe non-overwriting installer",
+      "Drop-in support for Antigravity, Claude Code, Codex, and Cursor workflows",
+      "Optional $2,000 Agency Package including 2-hour live creative-tech workshop"
+    ],
+    "ctaHref": "#contact",
+    "ctaLabel": "License the 9-Skill Pack"
+  },
+  {
+    "sku": "CD-MGD-01",
+    "name": "Cavin Commerce & Store Operations Retainer™",
+    "pillar": "Operations Systems",
+    "badge": "Managed Retainer • 4-Hr SLA",
+    "status": "READY",
+    "price": "$2,000/mo retainer",
+    "recurring": "Or $1,500 5-Day Checkout QA Audit",
+    "scopeDown": "$1,500 Automated Checkout QA & LCP Sprint",
+    "summary": "Approval-gated storefront release operations combining auditable CH-series change control with automated Playwright cart/checkout/payment QA for high-trust DTC brands.",
+    "bullets": [
+      "Auditable CH-series staging preview & written client sign-off before live deploys",
+      "Automated Playwright E2E cart, checkout & Square/NMI/Shopify payment verification",
+      "Monthly Core Web Vitals (LCP) & conversion bottleneck audit report",
+      "Up to 12 hours/mo priority conversion & release engineering (4-business-hr SLA)"
+    ],
+    "ctaHref": "#contact",
+    "ctaLabel": "Request Checkout QA Audit"
+  },
+  {
+    "sku": "CD-WLB-02",
+    "name": "Cavin Specialty Brokerage Web Suite™",
+    "pillar": "Operations Systems",
+    "badge": "White-Label Bundle • Q1",
+    "status": "ROADMAP",
+    "price": "$4,500 build",
+    "recurring": "Optional $399/mo care",
+    "scopeDown": "$6,000 Bundled w/ Brief Studio",
+    "summary": "High-trust Next.js + Supabase acquisition and consignment web storefront engineered to pair directly with Cavin Brief Studio for collector vehicle and specialty asset brokerages.",
+    "bullets": [
+      "Cinematic consignment & buyer-acquisition architecture built on Next.js & Supabase",
+      "Automated Lighthouse, Playwright & secret-hygiene release checks",
+      "Pairs seamlessly with Cavin Brief Studio for end-to-end broker workflow"
+    ],
+    "ctaHref": "#contact",
+    "ctaLabel": "Inquire About Bundle"
+  },
+  {
+    "sku": "CD-WLB-03",
+    "name": "Cavin 3D CPQ Configurator Framework™",
+    "pillar": "Operations Systems",
+    "badge": "Custom 3D CPQ • Q1",
+    "status": "ROADMAP",
+    "price": "$6,500+ build",
+    "recurring": "Optional $450/mo care",
+    "scopeDown": "$4,500 Single-Model 3D Quote Funnel",
+    "summary": "Interactive React Three Fiber 3D product configurator wired directly to a fail-closed PostgreSQL quote pipeline for custom furniture, millwork, and bespoke industrial fabricators.",
+    "bullets": [
+      "Interactive browser 3D viewport with dimension & finish selection",
+      "Fail-closed quote submission tied to client-owned PostgreSQL",
+      "Fraction of the cost of $2,000/mo enterprise 3D CPQ platforms"
+    ],
+    "ctaHref": "#contact",
+    "ctaLabel": "Discuss 3D CPQ Scope"
+  },
+  {
+    "sku": "CD-ENT-01",
+    "name": "Cavin Location Integrity™",
+    "pillar": "Enterprise & Studio IP",
+    "badge": "Enterprise POC Track",
+    "status": "ROADMAP",
+    "price": "$15,000 POC",
+    "recurring": "Annual Enterprise License",
+    "scopeDown": "Architecture Review Available",
+    "summary": "Cryptographic Ed25519-signed, SHA-256 hash-chained location provenance and RFC 8785 manifest verification architecture for SIU, regulated cargo, and security teams (post-counsel POC track).",
+    "bullets": [
+      "Ed25519 device observation signing + content-addressed evidence store",
+      "Hash-chained audit ledger & RFC 8785 canonical export manifests",
+      "Available for qualified enterprise design-partner POCs only"
+    ],
+    "ctaHref": "#contact",
+    "ctaLabel": "Request Enterprise Briefing"
+  }
+]

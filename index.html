@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cavin Digital — Revenue-Grade Software Systems, Lead Engines &amp; AI Engineering</title>
+  <meta name="description" content="Cavin Digital deploys client-owned B2B freight quote &amp; dispatch lead systems, AI developer workstation &amp; MCP governance kits, privacy-enforced broker software, and approval-gated commerce operations.">
+  <meta property="og:title" content="Cavin Digital — Production Software, Lead Systems &amp; AI Engineering">
+  <meta property="og:description" content="Client-owned B2B freight lead command systems, AI dev workstation &amp; MCP governance sprints, and local-first broker software deployed in 5 to 14 days.">
+  <meta property="og:type" content="website">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="container nav-row">
+      <a class="brand" href="#top" id="top"><span class="mark">CD</span><span>Cavin Digital</span></a>
+      <nav aria-label="Primary">
+        <a href="#catalog">Product Catalog</a>
+        <a href="#sandbox">Freight Sandbox</a>
+        <a href="#brief-preview">Brief Studio Demo</a>
+        <a href="#agentic-demo">AI Guardrails</a>
+        <a href="#delivery">Delivery</a>
+        <a class="btn-nav" href="#contact">Book Discovery</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-inner">
+        <p class="eyebrow">Pacific Northwest Software, Automation &amp; Revenue Engineering</p>
+        <h1>Client-owned software systems built to turn operations into measurable revenue.</h1>
+        <p class="lead">
+          No generic agency retainers. No $2,000/month SaaS lock-in. Cavin Digital deploys verified, test-backed lead systems, AI developer governance stacks, and privacy-first vertical software on infrastructure you own in 5 to 14 days.
+        </p>
+        <div class="cta-row">
+          <a class="btn-primary" href="#sandbox">Try the Live Freight Sandbox</a>
+          <a class="btn-ghost" href="#catalog">Explore All 5 Immediate Offers</a>
+        </div>
+        <div class="trust-strip">
+          <span><strong>5–14 Day</strong> Fixed-Scope Pilots</span>
+          <span><strong>100%</strong> Client-Owned Data &amp; Hosting</span>
+          <span><strong>50% / 50%</strong> UAT Milestone Terms</span>
+          <span><strong>Zero</strong> Enterprise Bloat</span>
+        </div>
+      </div>
+    </section>
+
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-tag">Cavin Digital Commercial Catalog</p>
+            <h2>Fixed-Scope Offerings &amp; Licensed Software</h2>
+          </div>
+          <div class="filter-bar" role="group" aria-label="Filter catalog">
+            <button type="button" class="filter-btn active" data-filter="READY">Ready to Deploy Now (5)</button>
+            <button type="button" class="filter-btn" data-filter="ALL">All Offerings (8)</button>
+            <button type="button" class="filter-btn" data-filter="ROADMAP">Upcoming Roadmap (3)</button>
+          </div>
+        </div>
+        <div id="catalog-grid" class="offer-grid"></div>
+      </div>
+    </section>
+
+    <section id="sandbox" class="section section-dark">
+      <div class="container">
+        <div class="sandbox-head">
+          <div>
+            <p class="section-tag light">Interactive Synthetic Sandbox (Zero Real Client Data)</p>
+            <h2>1. Freight Quote-to-CRM Lead Command Demo</h2>
+            <p class="muted-light">Submit a synthetic quote on the left (even with live URL <code>?utm_source=google&amp;gclid=...</code> tags), then trigger capacity-aware weighted dispatch routing and formula-safe CSV export on the right.</p>
+          </div>
+          <div class="sandbox-actions">
+            <button type="button" id="btn-demo-distribute" class="btn-primary">Run Weighted Routing</button>
+            <button type="button" id="btn-demo-csv" class="btn-ghost">Export CSV</button>
+            <button type="button" id="btn-demo-reset" class="btn-ghost">Reset Sandbox</button>
+          </div>
+        </div>
+
+        <div class="sandbox-grid">
+          <form id="sandbox-form" class="panel">
+            <h3>Public Shipper Quote Intake</h3>
+            <div class="row-2">
+              <label>Shipper Name<input name="name" required value="Jordan Taylor"></label>
+              <label>Company<input name="company" value="Columbia Steel Supply (Sample)"></label>
+            </div>
+            <div class="row-2">
+              <label>Pickup<input name="pickup" required value="Portland, OR"></label>
+              <label>Delivery<input name="delivery" required value="Seattle, WA"></label>
+            </div>
+            <div class="row-2">
+              <label>Equipment
+                <select name="equipment">
+                  <option>Flatbed / Step Deck</option>
+                  <option>Heavy Haul / Oversize</option>
+                  <option>Refrigerated (Reefer)</option>
+                  <option>Dry Van (FTL)</option>
+                  <option>Hazmat Certified</option>
+                </select>
+              </label>
+              <label>Timeline
+                <select name="timeline">
+                  <option>Urgent - Today / Next 24h</option>
+                  <option>This Week (2-5 Days)</option>
+                  <option>Next Week</option>
+                </select>
+              </label>
+            </div>
+            <div class="row-2">
+              <label>Simulated UTM Source<input name="utm_source" id="inp-utm-source" value="google"></label>
+              <label>Simulated Campaign<input name="utm_campaign" id="inp-utm-campaign" value="pnw-flatbed-q4"></label>
+            </div>
+            <label>Load Details<textarea name="details" rows="2">42,000 lbs structural steel beams, 8ft tarps, dock pickup 08:00</textarea></label>
+            <p class="privacy-inline">Includes built-in honeypot defense, IP rate limiting &amp; <a href="privacy.html">UTM/click-ID privacy notice</a>.</p>
+            <button type="submit" class="btn-primary full">Submit Synthetic Quote &rarr;</button>
+            <p id="sandbox-msg" class="status-msg" role="status"></p>
+          </form>
+
+          <div class="panel">
+            <h3>Operator Lead Command Queue (<code>/admin</code>)</h3>
+            <div id="sandbox-kpis" class="mini-kpis"></div>
+            <div id="sandbox-list" class="lead-list"></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brief-preview" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <p class="section-tag">Standalone Software Demo &bull; Cavin Brief Studio™</p>
+            <h2>2. Enforced Allow-List Privacy Boundary (Interactive)</h2>
+            <p class="muted-dark">Switch views or test the seller-image blocker. Private seller contacts, VINs, and margins are excluded at the data allow-list boundary—never merely hidden in CSS.</p>
+          </div>
+          <div class="filter-bar">
+            <button type="button" class="filter-btn active" id="btn-brief-split">Side-by-Side Comparison</button>
+            <button type="button" class="filter-btn" id="btn-brief-client">Client Export Only</button>
+            <button type="button" class="filter-btn" id="btn-brief-blocker">Test Seller-URL Blocker</button>
+          </div>
+        </div>
+        <div id="brief-alert" class="brief-alert hidden" role="alert"></div>
+        <div class="sandbox-grid" id="brief-grid">
+          <div class="offer-card" id="brief-internal-card">
+            <span class="pill">Broker Internal Storage (Local Mac / iPhone Only)</span>
+            <h3>2023 Porsche 911 GT3 Touring (Synthetic Sample)</h3>
+            <p><strong>Client Presented Price:</strong> $248,500</p>
+            <div class="danger-box">
+              <strong>PRIVATE ACQUISITION FIELDS (NEVER MOUNTED IN CLIENT BRIEF):</strong><br>
+              Seller: Private Collector (Scottsdale, AZ) &bull; (480) 555-0194<br>
+              VIN: WP0AC2A9XPS000000 (Synthetic)<br>
+              Wholesale Acquisition Cost: $231,000 &bull; Broker Margin: $17,500<br>
+              Listing Media Host: <code>https://wholesale-auction.example/lot-884.jpg</code>
+            </div>
+          </div>
+          <div class="offer-card featured" id="brief-client-card">
+            <span class="pill pill-green">Allow-Listed Client Export (HTML / PDF / Mobile)</span>
+            <h3>Option 1: 2023 Porsche 911 GT3 Touring (Synthetic Sample)</h3>
+            <p><strong>Presented Price:</strong> $248,500 &bull; <strong>Mileage:</strong> 2,410 mi &bull; <strong>Spec:</strong> Chalk / 6-Speed Manual / PCCB</p>
+            <p style="font-size:0.92rem;color:#334155;"><strong>Market Context:</strong> Verified comparable low-mile 6-speed Touring listings range $252k&ndash;$264k. Pre-purchase inspection &amp; enclosed carrier estimate ready upon selection.</p>
+            <div class="ok-box">
+              <strong>Allow-List QA Gate Passed:</strong> 0 seller URLs &bull; 0 VINs &bull; 0 wholesale cost fields in DOM &bull; 100% offline-capable PWA export.
+            </div>
+            <a class="btn-primary full" href="#contact" data-prefill="Cavin Brief Studio Guided Desk Pilot ($1,500)">Request Guided Broker Desk Pilot ($1,500)</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="agentic-demo" class="section section-dark">
+      <div class="container">
+        <div class="sandbox-head">
+          <div>
+            <p class="section-tag light">Agentic Engineering Demo &bull; CD-SVC-02 &amp; CD-DEV-01</p>
+            <h2>3. Deterministic Git Branch Guards &amp; Skill Trace Verification</h2>
+            <p class="muted-light">Click any command below to preview how our parameterized Git hooks and <code>SKILL.md</code> validation harness protect 2–15 engineer teams adopting AI coding agents.</p>
+          </div>
+          <div class="sandbox-actions">
+            <button type="button" class="btn-ghost term-btn" data-cmd="main-push">Test Direct Commit to main</button>
+            <button type="button" class="btn-ghost term-btn" data-cmd="peer-branch">Test Peer Namespace Guard</button>
+            <button type="button" class="btn-primary term-btn" data-cmd="skill-eval">Run 9-Skill Validator</button>
+          </div>
+        </div>
+        <pre id="terminal-out" class="terminal-box">$ git commit -m "agent edit directly on main"
+[acme-guard] Refusing direct commit on 'main'. Switch to a branch: git switch -c mac-eng/&lt;topic&gt;
+             (Explicit operator override: TEAM_ALLOW_MAIN=1)
+Exit code: 1 (Main branch protected)</pre>
+      </div>
+    </section>
+
+    <section id="delivery" class="section">
+      <div class="container">
+        <p class="section-tag">How We Deliver</p>
+        <h2>6-Gate Production Delivery Standard</h2>
+        <div class="steps-grid">
+          <div class="step"><strong>1. Scope &amp; Deposit</strong><p>1-page SOW with explicit deliverables, exclusions &amp; 50% deposit (100% under $2,500) before kickoff.</p></div>
+          <div class="step"><strong>2. Client Infrastructure</strong><p>Deployed directly into your Vercel, PostgreSQL, domain &amp; tool accounts—you own 100% of your data.</p></div>
+          <div class="step"><strong>3. Automated QA &amp; Security</strong><p>Every build passes syntax, route, rate-limit, allow-list privacy &amp; automated smoke verification.</p></div>
+          <div class="step"><strong>4. Handover &amp; Optional Care</strong><p>Live team walkthrough, written operator runbook, 14-day hypercare &amp; optional month-to-month ops care.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact" class="section section-alt">
+      <div class="container contact-box">
+        <div>
+          <p class="section-tag">Start a Conversation</p>
+          <h2>Request a 15-Minute Systems Discovery &amp; Scope Call</h2>
+          <p>Select an offer on the right to generate a pre-filled scope email, or reach out directly. No obligation, no slideware—we demonstrate working software.</p>
+          <div class="contact-direct">
+            <p><strong>Cavin Digital</strong> (Cavin Industries LLC) &bull; Pacific Northwest, USA</p>
+            <p><strong>Email:</strong> <a href="mailto:cavinindustriesllc@outlook.com">cavinindustriesllc@outlook.com</a> &bull; <strong>Phone:</strong> <a href="tel:+15412824602">(541) 282-4602</a></p>
+          </div>
+        </div>
+        <form id="scope-form" class="contact-card">
+          <h3>Quick Scope Request Builder</h3>
+          <label class="light-lbl">Select Offer
+            <select id="scope-offer">
+              <option>Cavin Freight Lead Command — 14-Day Pilot ($3,500)</option>
+              <option>Cavin Freight Quote Funnel Sprint ($2,000)</option>
+              <option>Cavin Agentic Engineering Stack Sprint ($2,500–$4,500)</option>
+              <option>Cavin Brief Studio Guided Desk Pilot ($1,500)</option>
+              <option>Cavin Cinematic Web &amp; MCP Skill Pack ($299–$999)</option>
+              <option>Cavin Commerce &amp; Store Ops Retainer / QA Audit ($1,500–$2,000/mo)</option>
+            </select>
+          </label>
+          <label class="light-lbl">Your Company &amp; Website
+            <input id="scope-company" placeholder="e.g., Cascade Flatbed LLC — cascadeflatbed.com" required>
+          </label>
+          <label class="light-lbl">Primary Bottleneck
+            <textarea id="scope-notes" rows="2" placeholder="e.g., Generic contact form losing freight quotes, or team needing Git/MCP guardrails"></textarea>
+          </label>
+          <button type="submit" class="btn-primary full">Open Pre-Filled Scope Email &rarr;</button>
+          <p class="small">Opens your default email client addressed to <code>cavinindustriesllc@outlook.com</code>. Zero third-party tracking scripts. <a href="privacy.html">Privacy Notice</a>.</p>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-row">
+      <p>&copy; 2026 Cavin Digital (Cavin Industries LLC). Production software, automation systems &amp; AI engineering.</p>
+      <p><a href="privacy.html">Privacy &amp; Attribution Notice</a> &bull; All live sandboxes use 100% synthetic sample data.</p>
+    </div>
+  </footer>
+  <script src="app.js" defer></script>
+</body>
+</html>
