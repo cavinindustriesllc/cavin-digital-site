@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <meta name="theme-color" content="#07090c" />
+  <title>Cavin Brief Studio™ — Live Interactive Broker Desk Demo</title>
+  <style>
+    :root { --bg:#070b14; --panel:#101726; --panel2:#151f33; --border:#24324d; --text:#f1f5f9; --muted:#94a3b8; --accent:#d97706; --green:#22c55e; --red:#ef4444; }
+    * { box-sizing:border-box; }
+    body { margin:0; font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Inter,sans-serif; background:var(--bg); color:var(--text); line-height:1.5; }
+    header { background:#0b1220; border-bottom:1px solid var(--border); padding:14px 20px; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:12px; position:sticky; top:0; z-index:20; }
+    .brand { font-weight:800; letter-spacing:0.03em; display:flex; align-items:center; gap:10px; }
+    .badge { background:var(--accent); color:#fff; padding:3px 8px; border-radius:6px; font-size:0.74rem; font-weight:700; }
+    .nav-actions { display:flex; gap:8px; flex-wrap:wrap; }
+    .btn { background:var(--accent); color:#fff; border:0; border-radius:7px; padding:8px 13px; font-weight:700; font-size:0.84rem; cursor:pointer; text-decoration:none; display:inline-block; }
+    .btn.sec { background:var(--panel2); border:1px solid var(--border); color:var(--text); }
+    .btn.green { background:#15803d; }
+    main { max-width:1240px; margin:0 auto; padding:22px 20px 60px; }
+    .banner { background:rgba(217,119,6,0.12); border:1px solid rgba(217,119,6,0.4); border-radius:10px; padding:12px 16px; margin-bottom:20px; font-size:0.88rem; color:#fde68a; }
+    .grid { display:grid; grid-template-columns:1fr 1.05fr; gap:20px; align-items:start; }
+    .card { background:var(--panel); border:1px solid var(--border); border-radius:12px; padding:18px; }
+    h2 { margin:0 0 12px; font-size:1.15rem; }
+    h3 { margin:0 0 8px; font-size:1rem; }
+    .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+    label { display:flex; flex-direction:column; gap:4px; font-size:0.78rem; color:var(--muted); margin-bottom:10px; font-weight:600; }
+    input, select, textarea { font:inherit; padding:8px 10px; border-radius:7px; border:1px solid var(--border); background:#0a0f1c; color:#fff; }
+    .private-box { background:rgba(239,68,68,0.08); border:1px dashed rgba(239,68,68,0.5); border-radius:9px; padding:12px; margin:10px 0; }
+    .private-box h4 { margin:0 0 8px; color:#fca5a5; font-size:0.82rem; text-transform:uppercase; letter-spacing:0.05em; }
+    .client-preview { background:#ffffff; color:#0f172a; border-radius:12px; padding:22px; }
+    .client-preview h2 { color:#0f172a; border-bottom:2px solid #e2e8f0; padding-bottom:8px; }
+    .opt-card { border:1px solid #e2e8f0; border-radius:10px; padding:14px; margin-bottom:12px; background:#f8fafc; }
+    .qa-pass { background:#f0fdf4; border:1px solid #86efac; color:#166534; padding:10px 12px; border-radius:8px; font-size:0.83rem; font-weight:600; margin-bottom:12px; }
+    .qa-block { background:#fef2f2; border:1px solid #fca5a5; color:#991b1b; padding:10px 12px; border-radius:8px; font-size:0.83rem; font-weight:700; margin-bottom:12px; }
+    .pill { display:inline-block; font-size:0.72rem; padding:2px 8px; border-radius:999px; font-weight:700; background:#e2e8f0; color:#334155; }
+    .pill.ok { background:#dcfce7; color:#166534; }
+    .meta { font-size:0.82rem; color:#475569; }
+    @media (max-width:900px) { .grid, .row2 { grid-template-columns:1fr; } }
+    @media print { header, .banner, .broker-col { display:none !important; } body { background:#fff; } main { padding:0; } .grid { grid-template-columns:1fr; } }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand"><span class="badge">CBS</span> Cavin Brief Studio™ <span style="color:var(--muted);font-weight:500;font-size:0.85rem;">Interactive Privacy-Boundary Demo</span></div>
+    <div class="nav-actions">
+      <button type="button" class="btn sec" id="btn-export-json">Export .cavin.json</button>
+      <button type="button" class="btn green" id="btn-export-html">Export Client HTML Brief</button>
+      <button type="button" class="btn" onclick="window.print()">Print / Save PDF</button>
+      <a class="btn sec" href="../index.html">Back to Cavin Digital</a>
+    </div>
+  </header>
+
+  <main>
+    <div class="banner">
+      <strong>100% Synthetic Interactive Demo (Zero Cloud Database):</strong> Edit or add sourcing candidates on the left (including private seller contact, VIN, wholesale cost, and cost-plus margin). The Client Brief on the right is constructed from a strict <strong>allow-list</strong> so internal acquisition fields never enter the client DOM or exported HTML.
+    </div>
+
+    <div class="grid">
+      <section class="card broker-col">
+        <h2>1. Broker Private Workspace (Local Device Only)</h2>
+        <div class="row2">
+          <label>Client Display Name<input id="client-name" value="Alex Morgan (Private Acquisition)"></label>
+          <label>Client Target Budget<input id="client-budget" value="$240,000 – $265,000"></label>
+        </div>
+
+        <form id="cand-form">
+          <h3>Add Synthetic Sourcing Candidate</h3>
+          <div class="row2">
+            <label>Asset Title<input name="title" required placeholder="e.g., 2024 Porsche 911 Carrera GTS"></label>
+            <label>Mileage / Hours &amp; Spec<input name="spec" required placeholder="e.g., 1,950 mi • Guards Red / 7MT"></label>
+          </div>
+          <div class="row2">
+            <label>Pricing Mode
+              <select name="pricingMode" id="pricing-mode">
+                <option value="cost_plus">Cost-Plus Broker Fee</option>
+                <option value="manual">Manual Client Asking Price</option>
+              </select>
+            </label>
+            <label>Market Comps Range<input name="comps" placeholder="e.g., $255k–$268k retail comps"></label>
+          </div>
+
+          <div class="private-box">
+            <h4>Locked Private Fields (Never Mounted in Client Brief)</h4>
+            <div class="row2">
+              <label>Wholesale / Seller Cost ($)<input type="number" name="wholesale" value="230000" required></label>
+              <label>Broker Margin / Fee ($)<input type="number" name="margin" value="16500" required></label>
+            </div>
+            <div class="row2">
+              <label>Private Seller Contact<input name="seller" value="Wholesale Desk (480) 555-0199"></label>
+              <label>VIN / Serial (Private)<input name="vin" value="WP0AB2A9XRS000102"></label>
+            </div>
+            <label>Image Host URL (Test Seller-URL Blocker: paste any external URL like https://dealer-site.example/car.jpg)
+              <input name="imageUrl" value="" placeholder="Leave blank for approved local media, or paste external URL to test blocker">
+            </label>
+          </div>
+
+          <label>Client-Safe Summary Notes<textarea name="notes" rows="2">Clean paint meter readings, full PPF, verified service history, enclosed transport ready.</textarea></label>
+          <button type="submit" class="btn" style="width:100%;">Add Candidate &amp; Run Privacy QA &rarr;</button>
+        </form>
+
+        <div style="margin-top:18px;border-top:1px solid var(--border);padding-top:14px;">
+          <h3>Broker Internal Margin Ledger (Hidden from Client)</h3>
+          <div id="internal-ledger" style="font-size:0.84rem;color:var(--muted);"></div>
+        </div>
+      </section>
+
+      <section class="client-preview">
+        <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+          <span class="pill ok">ALLOW-LISTED CLIENT BRIEF</span>
+          <span class="meta">Prepared via Cavin Brief Studio™</span>
+        </div>
+        <h2 id="out-header">Client Option Brief — Alex Morgan (Private Acquisition)</h2>
+        <p class="meta" id="out-budget" style="margin-top:0;">Target Budget: $240,000 – $265,000</p>
+        <div id="qa-status"></div>
+        <div id="client-options"></div>
+        <div style="margin-top:18px;padding-top:12px;border-top:1px solid #e2e8f0;font-size:0.82rem;color:#475569;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;">
+          <span>Need this for your brokerage? <strong>$1,500 Guided Desk Pilot</strong> (incl. Year 1) or <strong>$990/yr</strong>.</span>
+          <a href="mailto:cavinindustriesllc@outlook.com?subject=Cavin%20Brief%20Studio%20Guided%20Desk%20Pilot" style="color:#b45309;font-weight:700;">Book 10-Min Broker Demo &rarr;</a>
+        </div>
+      </section>
+    </div>
+  </main>
+
+  <script>
+    const SEED = [
+      {
+        title: "2023 Porsche 911 GT3 Touring (Synthetic Sample)",
+        spec: "2,410 mi • Chalk / 6-Speed Manual / PCCB / Front Axle Lift",
+        pricingMode: "cost_plus",
+        wholesale: 231000,
+        margin: 17500,
+        comps: "$252,000–$264,000 advertised retail comps",
+        seller: "Private Collector (Scottsdale, AZ) • (480) 555-0194",
+        vin: "WP0AC2A9XPS000000",
+        imageUrl: "",
+        notes: "Single-owner dry-climate example, full body PPF, clean DME over-rev report, ready for enclosed delivery."
+      },
+      {
+        title: "2022 Ferrari Roma Coupe (Synthetic Sample)",
+        spec: "3,850 mi • Grigio Silverstone / Cuoio / Carbon LED Wheel",
+        pricingMode: "cost_plus",
+        wholesale: 229000,
+        margin: 15500,
+        comps: "$248,000–$259,000 advertised retail comps",
+        seller: "Off-Market Concierge Consignor • (310) 555-0142",
+        vin: "ZFF98RNA0N0000000",
+        imageUrl: "",
+        notes: "Remaining factory maintenance program, full service records verified, PPI slot available within 48 hours."
+      }
+    ];
+
+    let candidates = structuredClone(SEED);
+
+    function esc(s) {
+      return String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;" }[c]));
+    }
+
+    function clientPrice(c) {
+      return Number(c.wholesale || 0) + Number(c.margin || 0);
+    }
+
+    /* STRICT ALLOW-LIST TRANSFORM: Strips seller, vin, wholesale, margin completely */
+    function buildAllowListedClientModel() {
+      const blockedMedia = candidates.filter((c) => /^https?:\/\//i.test((c.imageUrl || "").trim()));
+      const safeOptions = candidates.map((c, i) => ({
+        optionNumber: i + 1,
+        title: c.title,
+        spec: c.spec,
+        presentedPriceUsd: clientPrice(c),
+        marketComps: c.comps,
+        clientNotes: c.notes
+      }));
+      return {
+        clientName: document.getElementById("client-name").value.trim() || "Private Client",
+        budget: document.getElementById("client-budget").value.trim(),
+        blockedMediaCount: blockedMedia.length,
+        blockedHosts: blockedMedia.map((b) => b.imageUrl.trim()),
+        options: safeOptions
+      };
+    }
+
+    function render() {
+      const model = buildAllowListedClientModel();
+      document.getElementById("out-header").textContent = `Client Option Brief — ${model.clientName}`;
+      document.getElementById("out-budget").textContent = `Target Budget: ${model.budget}`;
+
+      const qaEl = document.getElementById("qa-status");
+      const exportBtn = document.getElementById("btn-export-html");
+      if (model.blockedMediaCount > 0) {
+        qaEl.innerHTML = `<div class="qa-block">EXPORT BLOCKED BY SELLER-IMAGE GUARD: ${model.blockedMediaCount} external listing image URL(s) detected (${esc(model.blockedHosts.join(", "))}). Re-host approved images locally before sending to client.</div>`;
+        exportBtn.disabled = true;
+        exportBtn.style.opacity = "0.5";
+      } else {
+        qaEl.innerHTML = `<div class="qa-pass">FINAL QA PASSED: 0 seller URLs • 0 VINs • 0 wholesale cost fields mounted in client DOM. Safe to export.</div>`;
+        exportBtn.disabled = false;
+        exportBtn.style.opacity = "1";
+      }
+
+      document.getElementById("client-options").innerHTML = model.options.map((o) => `
+        <div class="opt-card">
+          <div style="display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap;">
+            <strong style="font-size:1.04rem;">Option ${o.optionNumber}: ${esc(o.title)}</strong>
+            <strong style="font-size:1.15rem;color:#0f172a;">$${o.presentedPriceUsd.toLocaleString("en-US")}</strong>
+          </div>
+          <div class="meta" style="margin:4px 0 6px;">${esc(o.spec)}</div>
+          <div style="font-size:0.88rem;color:#334155;">${esc(o.clientNotes)}</div>
+          ${o.marketComps ? `<div class="meta" style="margin-top:6px;"><strong>Market Context:</strong> ${esc(o.marketComps)}</div>` : ""}
+        </div>`).join("");
+
+      document.getElementById("internal-ledger").innerHTML = candidates.map((c, i) => `
+        <div style="padding:8px 0;border-bottom:1px solid #1e293b;display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap;">
+          <span><strong>#${i + 1} ${esc(c.title)}</strong><br>Seller: ${esc(c.seller)} • VIN: <code>${esc(c.vin)}</code></span>
+          <span style="text-align:right;color:#4ade80;">Cost $${Number(c.wholesale).toLocaleString()} + Margin $${Number(c.margin).toLocaleString()}<br><strong>Client $${clientPrice(c).toLocaleString()}</strong></span>
+        </div>`).join("");
+    }
+
+    document.getElementById("cand-form").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const fd = Object.fromEntries(new FormData(e.target).entries());
+      candidates.push({
+        title: fd.title.trim(),
+        spec: fd.spec.trim(),
+        pricingMode: fd.pricingMode,
+        wholesale: Number(fd.wholesale || 0),
+        margin: Number(fd.margin || 0),
+        comps: fd.comps.trim(),
+        seller: fd.seller.trim(),
+        vin: fd.vin.trim(),
+        imageUrl: fd.imageUrl.trim(),
+        notes: fd.notes.trim()
+      });
+      e.target.reset();
+      render();
+    });
+
+    document.getElementById("client-name").addEventListener("input", render);
+    document.getElementById("client-budget").addEventListener("input", render);
+
+    document.getElementById("btn-export-json").addEventListener("click", () => {
+      const payload = { version: "1.0", exportedAt: new Date().toISOString(), clientName: document.getElementById("client-name").value, candidates };
+      const blob = new Blob([JSON.stringify(payload, null, 2)], { type: "application/json" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "synthetic-broker-project.cavin.json";
+      a.click();
+    });
+
+    document.getElementById("btn-export-html").addEventListener("click", () => {
+      const m = buildAllowListedClientModel();
+      if (m.blockedMediaCount > 0) return;
+      const htmlOut = `<!doctype html><html><head><meta charset="utf-8"><title>${esc(m.clientName)} — Option Brief</title><style>body{font-family:-apple-system,sans-serif;max-width:780px;margin:2rem auto;padding:0 1rem;color:#0f172a;line-height:1.55}.opt{border:1px solid #e2e8f0;border-radius:10px;padding:16px;margin-bottom:14px;background:#f8fafc}</style></head><body><h1>Option Brief — ${esc(m.clientName)}</h1><p><strong>Target Budget:</strong> ${esc(m.budget)}</p>${m.options.map((o) => `<div class="opt"><h2>Option ${o.optionNumber}: ${esc(o.title)} — $${o.presentedPriceUsd.toLocaleString()}</h2><p><em>${esc(o.spec)}</em></p><p>${esc(o.clientNotes)}</p><p><small>Market Context: ${esc(o.marketComps)}</small></p></div>`).join("")}<p><small>Generated by Cavin Brief Studio™ (Allow-Listed Client Export — 0 internal seller/VIN/cost fields included).</small></p></body></html>`;
+      const blob = new Blob([htmlOut], { type: "text/html;charset=utf-8" });
+      const a = document.createElement("a");
+      a.href = URL.createObjectURL(blob);
+      a.download = "client-option-brief.html";
+      a.click();
+    });
+
+    render();
+  </script>
+</body>
+</html>

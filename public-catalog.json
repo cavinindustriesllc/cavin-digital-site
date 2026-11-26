@@ -53,8 +53,8 @@
       "Asking, cost-plus & manual margin calculator + market comps + Final QA gate",
       "Offline-capable Mac & iPhone PWA with .cavin.json, HTML & PDF brief exports"
     ],
-    "ctaHref": "#brief-preview",
-    "ctaLabel": "Inspect Privacy Boundary"
+    "ctaHref": "brief-studio-demo/index.html",
+    "ctaLabel": "Launch Interactive Brief Studio Demo"
   },
   {
     "sku": "CD-DEV-01",
